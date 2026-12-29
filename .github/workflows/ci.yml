@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Install backend (locked)
+        working-directory: backend
+        run: uv sync --frozen
+      - name: Lint
+        working-directory: backend
+        run: uv run --frozen ruff check src tests ../mcp_servers/wikipedia/src
+      - name: Backend tests
+        working-directory: backend
+        run: uv run --frozen pytest -q
+      - name: Wikipedia MCP server tests
+        working-directory: mcp_servers/wikipedia
+        run: |
+          uv sync --frozen
+          uv run --frozen pytest -q
+
+  frontend:
+    name: Frontend checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install (locked)
+        working-directory: frontend
+        run: npm ci
+      - name: Type check
+        working-directory: frontend
+        run: npm run typecheck
+      - name: Unit tests
+        working-directory: frontend
+        run: npm test
+      - name: Build
+        working-directory: frontend
+        run: npm run build
+      - name: Committed frontend/dist is up to date
+        run: git diff --exit-code -- frontend/dist || (echo "::error::frontend/dist is out of date - run 'npm run build' in frontend/ and commit it" && exit 1)
+
+  e2e:
+    name: Browser end-to-end tests
+    runs-on: ubuntu-latest
+    needs: [python, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install backend (locked)
+        working-directory: backend
+        run: uv sync --frozen
+      - name: Install frontend and Chromium
+        working-directory: frontend
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run build
+      - name: End-to-end tests (real backend, sample data)
+        working-directory: frontend
+        env:
+          ANIMEVERSE_PYTHON: ${{ github.workspace }}/backend/.venv/bin/python
+        run: npm run test:e2e
