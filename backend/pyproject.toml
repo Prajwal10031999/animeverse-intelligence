@@ -1,0 +1,51 @@
+[project]
+name = "animeverse-backend"
+version = "0.2.0"
+description = "AnimeVerse Intelligence — local API, source connectors and report agent"
+requires-python = ">=3.11"
+dependencies = [
+    "starlette>=0.46,<2",
+    "uvicorn>=0.30,<1",
+    "pydantic>=2.10,<3",
+    "httpx>=0.28,<1",
+    "mcp>=2.2,<3",
+    "anyio>=4.4,<5",
+    "animeverse-wikipedia-mcp",
+]
+
+[project.scripts]
+animeverse = "animeverse.__main__:main"
+
+[tool.uv.sources]
+animeverse-wikipedia-mcp = { path = "../mcp_servers/wikipedia", editable = true }
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.11"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/animeverse"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: calls real external APIs (set ANIMEVERSE_LIVE_TESTS=1)"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+ignore = ["S101", "S311", "B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = false

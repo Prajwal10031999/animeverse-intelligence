@@ -1,0 +1,110 @@
+/* AnimeVerse design tokens.
+   Palette: ai (Japanese indigo), sumi ink, cool paper, kihada yellow for citation tabs,
+   moss for source-verified data, plum for AI-written analysis.
+   Display face: Bahnschrift (ships with Windows 10+) set condensed — the tall, narrow lettering of a
+   tankōbon spine. Body: the platform UI face. CJK fallbacks so original titles render natively. */
+
+:root {
+  --paper: #f3f4f7;
+  --surface: #ffffff;
+  --surface-2: #e9ebf1;
+  --ink: #1b1d2a;
+  --ink-2: #4a4e63;
+  --ink-3: #6c7088;
+  --rule: #d5d8e2;
+  --ai: #2e3a8c;
+  --ai-strong: #222c70;
+  --ai-soft: #e3e6f6;
+  --kihada: #f2c230;
+  --kihada-ink: #5a4300;
+  --moss: #2f6b4b;
+  --moss-soft: #e0eee6;
+  --plum: #7d3f7a;
+  --plum-soft: #f1e4f0;
+  --danger: #a3292f;
+  --danger-soft: #f8e3e4;
+  --tone: rgba(27, 29, 42, 0.13); /* screentone dot colour */
+  --shadow: 0 1px 2px rgba(27, 29, 42, 0.08), 0 6px 18px -8px rgba(27, 29, 42, 0.18);
+  --focus: #f2c230;
+
+  --font-display: "Bahnschrift", "Bahnschrift SemiCondensed", "DIN Condensed", "Arial Narrow", "Roboto Condensed",
+    "DejaVu Sans Condensed", sans-serif;
+  --font-body: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Inter", "Helvetica Neue", Arial,
+    "Yu Gothic UI", "Meiryo", "Malgun Gothic", "Microsoft YaHei UI", "Noto Sans CJK JP", "IPAGothic", sans-serif;
+  --font-cjk: "Yu Gothic UI", "Yu Gothic", "Meiryo", "Malgun Gothic", "Microsoft YaHei UI", "Noto Sans CJK JP",
+    "IPAGothic", sans-serif;
+
+  /* modular scale 1.25 on a 16px base */
+  --t-xs: 0.8rem;
+  --t-sm: 0.875rem;
+  --t-md: 1rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.563rem;
+  --t-2xl: 1.953rem;
+  --t-3xl: 2.441rem;
+  --t-4xl: clamp(2.4rem, 5.2vw, 3.815rem);
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 72px;
+
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --measure: 68ch;
+  --page: 1180px;
+  --gutter: clamp(16px, 4vw, 40px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #14151f;
+    --surface: #1c1e2c;
+    --surface-2: #262939;
+    --ink: #e8e9f1;
+    --ink-2: #b9bcce;
+    --ink-3: #9094ab;
+    --rule: #33364a;
+    --ai: #9aa6ff;
+    --ai-strong: #c1c8ff;
+    --ai-soft: #262c52;
+    --kihada: #f2c230;
+    --kihada-ink: #2a2000;
+    --moss: #7cc79c;
+    --moss-soft: #1d3328;
+    --plum: #d9a1d5;
+    --plum-soft: #3a2338;
+    --danger: #ff9ba0;
+    --danger-soft: #3d1c20;
+    --tone: rgba(232, 233, 241, 0.09);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 22px -10px rgba(0, 0, 0, 0.6);
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #14151f;
+  --surface: #1c1e2c;
+  --surface-2: #262939;
+  --ink: #e8e9f1;
+  --ink-2: #b9bcce;
+  --ink-3: #9094ab;
+  --rule: #33364a;
+  --ai: #9aa6ff;
+  --ai-strong: #c1c8ff;
+  --ai-soft: #262c52;
+  --kihada: #f2c230;
+  --kihada-ink: #2a2000;
+  --moss: #7cc79c;
+  --moss-soft: #1d3328;
+  --plum: #d9a1d5;
+  --plum-soft: #3a2338;
+  --danger: #ff9ba0;
+  --danger-soft: #3d1c20;
+  --tone: rgba(232, 233, 241, 0.09);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 22px -10px rgba(0, 0, 0, 0.6);
+}

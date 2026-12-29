@@ -1,0 +1,34 @@
+[project]
+name = "animeverse-wikipedia-mcp"
+version = "0.2.0"
+description = "Read-only Wikipedia (MediaWiki Action API) MCP server used by AnimeVerse Intelligence"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "mcp>=2.2,<3",
+    "httpx>=0.28,<1",
+    "pydantic>=2.10,<3",
+]
+
+[project.scripts]
+wikipedia-mcp = "wikipedia_mcp.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "anyio>=4"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/wikipedia_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: hits the real Wikipedia API (set ANIMEVERSE_LIVE_TESTS=1)"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
