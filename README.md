@@ -17,6 +17,22 @@ adaptation apart, and shows exactly where every fact came from.
 
 > AnimeVerse is an information tool. It doesn't stream, download or host episodes, chapters or pages.
 
+## Screenshots
+
+![Home page: search box with a wall of trending covers](docs/screenshots/home.jpg)
+
+| Search | Title page |
+|---|---|
+| ![Search results for Solo Leveling, grouped by work, with the status of each source](docs/screenshots/search.jpg) | ![Solo Leveling title page with tabs, source status and key facts](docs/screenshots/title.jpg) |
+| Results from all sources at once. When a source is slow or down (here MyAnimeList), the app says so and shows the rest. | One page per work, with a source mark on every value and tabs for story, timeline, characters, creators, adaptations and more. |
+
+| Story report | Sources & settings |
+|---|---|
+| ![Spoiler-free story report built from source excerpts](docs/screenshots/story-report.jpg) | ![Sources page showing each data source's connection status](docs/screenshots/sources.jpg) |
+| Spoiler-free or full-spoiler reports. Without an AI provider, the app shows verbatim source excerpts. | Each source is shown as verified only after a real request to it has succeeded. |
+
+<sub>Screenshots from v0.2.0 on Windows. Cover art and synopses belong to their respective rights holders and are fetched live from the public databases listed above.</sub>
+
 ---
 
 ## Quick start
